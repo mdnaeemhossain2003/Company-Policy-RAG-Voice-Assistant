@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Policy RAG Assistant</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+<div class="app">
+
+  <!-- Header -->
+  <header class="header">
+    <span class="header-logo">RAG//ASSIST</span>
+    <div class="header-sep"></div>
+    <span class="header-title">Company Policy Assistant</span>
+    <div class="header-status">
+      <div class="status-dot" id="status-dot"></div>
+      <span id="status-label">OFFLINE</span>
+    </div>
+  </header>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-label">Documents</div>
+      <div class="upload-zone">
+        <input type="file" id="file-input" accept=".pdf,.txt,.md" multiple />
+        <div class="upload-icon">⬆</div>
+        <div class="upload-text">Drop files or <span>browse</span></div>
+        <div class="upload-hint">PDF · TXT · MD</div>
+      </div>
+    </div>
+    <div class="file-list" id="file-list">
+      <!-- uploaded files appear here -->
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+    <div class="messages" id="messages">
+      <div class="empty-state" id="empty-state">
+        <div class="empty-state-icon">◎</div>
+        <div class="empty-state-text">Upload a document, then ask a question</div>
+      </div>
+    </div>
+
+    <div class="input-area">
+      <!-- Mode tabs -->
+      <div class="input-mode-tabs">
+        <button class="tab-btn active" id="tab-text">⌨ Text</button>
+        <button class="tab-btn" id="tab-voice">🎙 Voice</button>
+      </div>
+
+      <!-- Text panel -->
+      <div id="text-panel">
+        <div class="text-input-row">
+          <textarea
+            id="text-input"
+            class="text-input"
+            rows="1"
+            placeholder="Ask about company policy…"
+          ></textarea>
+          <button class="send-btn" id="send-btn" title="Send (Enter)">↑</button>
+        </div>
+      </div>
+
+      <!-- Voice panel -->
+      <div id="voice-panel" class="voice-panel hidden">
+        <button class="voice-btn" id="voice-btn" title="Hold to record">🎙</button>
+        <span class="voice-label" id="voice-label">tap to speak</span>
+      </div>
+    </div>
+  </main>
+
+</div>
+
+<div class="toast-container" id="toast-container"></div>
+<script src="/static/js/app.js"></script>
+</body>
+</html>
